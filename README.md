@@ -6,6 +6,8 @@ The website content is written in **Serbian**.
 
 ---
 
+![Car parts arranged on a blue background, from the shop homepage](slike/hero.jpg)
+
 ## ✨ Features
 
 - **Product catalog** – products loaded from a MySQL database, with images
