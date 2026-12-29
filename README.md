@@ -8,6 +8,8 @@ The website content is written in **Serbian**.
 
 ![Car parts arranged on a blue background, from the shop homepage](slike/hero.jpg)
 
+[QA portfolio · test plan, bug reports and Playwright tests](qa/README.md)
+
 ## ✨ Features
 
 - **Product catalog** – products loaded from a MySQL database, with images
