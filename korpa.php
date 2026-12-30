@@ -16,15 +16,18 @@ include "konekcija.php";
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
-            <img src="slike/logo.png" alt="AFTERMARKET Logo" class="logo-img">
+            <svg width="50" height="34" viewBox="0 0 50 34" fill="currentColor" aria-hidden="true">
+                <path d="M0 31 17 3h6L6 31Zm10 0L27 3h9l8 28H34l-1.5-6H24l4-7h3l-1.5-6L18 31Z"/>
+            </svg>
+            Aftermarket
         </div>
         <ul class="nav-menu">
-            <li><a href="index.php">POČETAK</a></li>
-            <li><a href="katalog.php">KATALOG</a></li>
-            <li><a href="kontakt.php">KONTAKT</a></li>
+            <li><a href="index.php">Početak</a></li>
+            <li><a href="katalog.php">Katalog</a></li>
+            <li><a href="kontakt.php">Kontakt</a></li>
             <li>
                 <a href="korpa.php" class="korpa-link active">
-                    🛒 KORPA 
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h12l2-10H6 M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0 M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg> Korpa 
                     <span class="korpa-broj">
                         <?php 
                         $broj = isset($_SESSION['korpa']) ? count($_SESSION['korpa']) : 0;
@@ -39,7 +42,7 @@ include "konekcija.php";
 
 <!-- KORPA SADRŽAJ -->
 <div class="korpa-container">
-    <h2>🛒 Vaša korpa</h2>
+    <h2>Vaša korpa</h2>
     
     <?php
     if(!isset($_SESSION['korpa']) || empty($_SESSION['korpa'])){
@@ -110,7 +113,7 @@ include "konekcija.php";
 
 <script>
 function obrisiIzKorpe(id) {
-    fetch('handleKorpa.php', {
+    fetch('Handlekorpa.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -127,7 +130,7 @@ function obrisiIzKorpe(id) {
 }
 
 function promeniKolicinu(id, kolicina) {
-    fetch('handleKorpa.php', {
+    fetch('Handlekorpa.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -145,7 +148,7 @@ function promeniKolicinu(id, kolicina) {
 
 function naruci() {
     alert('Hvala na narudžbini! Uskoro ćemo vas kontaktirati za detalje dostave.');
-    fetch('handleKorpa.php', {
+    fetch('Handlekorpa.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',

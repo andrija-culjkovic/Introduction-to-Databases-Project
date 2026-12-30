@@ -31,14 +31,18 @@ python -m playwright install chromium
 python qa/test_shop.py
 ```
 
-Set SHOP_URL to the local project directory if its URL differs from the default. No checkout or contact request is submitted. Execution status at publication is pending. Findings below come from source review.
+Set SHOP_URL to the local project directory if its URL differs from the default. No checkout or contact request is submitted.
 
-## Bug reports
+## Local verification
 
-### CART-01 · High · Cart requests use inconsistent filename casing
+All seven Playwright cases passed on Linux with Chromium, PHP 8.4, MariaDB 11.8 and the sample data from `SQLkodSaInsertom.sql`. Additional browser checks covered separate sessions, changing brands, and the cart at 375 px and 1440 px. The sample catalog contained 95 products, 33 vehicle models and 10 categories.
 
-On a case-sensitive server, open the catalog and add the first part. Open the cart and try changing quantity. Expect HTTP 200 with JSON for each action. Both [catalog](../katalog.php) and [cart](../korpa.php) request `handleKorpa.php`, while the tracked file is [Handlekorpa.php](../Handlekorpa.php). Without path rewriting, the request targets a missing file and can return 404. Use a single spelling everywhere and rerun case 06 on Linux.
+## Resolved defects
 
-### FILTER-02 · Medium · Zero maximum behaves like an empty filter
+### CART-01 · Cart requests failed on case-sensitive filesystems
 
-Open [the catalog](../katalog.php), set a maximum price of 0 and submit. Expect no matches with the positive-price fixture. The code converts the value to integer zero, then skips the price clause at `if($cena)`. Use an explicit null check and rerun cases 03–04 plus a blank limit.
+The catalog and cart previously requested `handleKorpa.php`. Both now use the tracked spelling [Handlekorpa.php](../Handlekorpa.php). Case 06 verifies adding a part, increasing its quantity and removing it.
+
+### FILTER-02 · A maximum of zero returned all products
+
+The catalog now checks whether the maximum is null. A blank maximum leaves the results unrestricted and zero excludes the positive-price sample products. Cases 03 and 04 cover positive and zero limits.

@@ -16,15 +16,18 @@ include "konekcija.php";
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
-            <img src="slike/logo.png" alt="AFTERMARKET Logo" class="logo-img">
+            <svg width="50" height="34" viewBox="0 0 50 34" fill="currentColor" aria-hidden="true">
+                <path d="M0 31 17 3h6L6 31Zm10 0L27 3h9l8 28H34l-1.5-6H24l4-7h3l-1.5-6L18 31Z"/>
+            </svg>
+            Aftermarket
         </div>
         <ul class="nav-menu">
-            <li><a href="index.php">POČETAK</a></li>
-            <li><a href="katalog.php" class="active">KATALOG</a></li>
-            <li><a href="kontakt.php">KONTAKT</a></li>
+            <li><a href="index.php">Početak</a></li>
+            <li><a href="katalog.php" class="active">Katalog</a></li>
+            <li><a href="kontakt.php">Kontakt</a></li>
             <li>
                 <a href="korpa.php" class="korpa-link">
-                    🛒 KORPA 
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h12l2-10H6 M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0 M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg> Korpa 
                     <span class="korpa-broj">
                         <?php 
                         $broj = isset($_SESSION['korpa']) ? count($_SESSION['korpa']) : 0;
@@ -46,9 +49,9 @@ include "konekcija.php";
         <input type="hidden" name="model" id="modelHidden" value="<?php echo isset($_GET['model']) ? $_GET['model'] : ''; ?>">
         
         <div class="filter-group">
-            <label>Brend:</label>
-            <select name="brend_display" id="brendSelect" onchange="document.getElementById('brendHidden').value = this.value; document.getElementById('modelHidden').value = ''; document.getElementById('modelSelect').value = ''; loadModels(this.value);">
-                <option value="">-- Izaberi brend --</option>
+            <label for="brendSelect">Brend</label>
+            <select name="brend_display" id="brendSelect">
+                <option value="">Izaberi brend</option>
                 <?php
                 $sql_brend = "SELECT id, naziv FROM brend ORDER BY naziv";
                 $result_brend = $conn->query($sql_brend);
@@ -68,9 +71,9 @@ include "konekcija.php";
         </div>
 
         <div class="filter-group">
-            <label>Model:</label>
-            <select name="model_display" id="modelSelect" onchange="document.getElementById('modelHidden').value = this.value;">
-                <option value="">-- Prvo izaberi brend --</option>
+            <label for="modelSelect">Model</label>
+            <select name="model_display" id="modelSelect">
+                <option value="">Prvo izaberi brend</option>
                 <?php
                 if(isset($_GET['brend']) && $_GET['brend'] != ''){
                     $brend_filter = $_GET['brend'];
@@ -98,8 +101,8 @@ include "konekcija.php";
         </div>
 
         <div class="filter-group">
-            <label>Kategorija:</label>
-            <select name="kategorija">
+            <label for="categorySelect">Kategorija</label>
+            <select id="categorySelect" name="kategorija">
                 <option value="">Sve kategorije</option>
                 <?php
                 $sql_kat = "SELECT id, naziv FROM kategorija ORDER BY naziv";
@@ -116,12 +119,12 @@ include "konekcija.php";
         </div>
 
         <div class="filter-group">
-            <label>Maks cena (€):</label>
-            <input type="number" name="cena" placeholder="Bez ograničenja" 
+            <label for="priceLimit">Maks cena (€)</label>
+            <input type="number" id="priceLimit" name="cena" placeholder="Bez ograničenja" 
                    value="<?php echo isset($_GET['cena']) && $_GET['cena'] != '' ? $_GET['cena'] : ''; ?>">
         </div>
 
-        <button type="submit" class="btn-primary">Pretraži</button>
+        <button type="submit" class="btn-primary"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg> Pretraži</button>
         <a href="katalog.php" class="btn-secondary">Očisti filtere</a>
     </form>
 </div>
@@ -164,7 +167,7 @@ include "konekcija.php";
         $sql .= " AND k.id = $kategorija_id";
     }
     
-    if($cena){
+    if($cena !== null){
         $sql .= " AND p.cena <= $cena";
     }
     
@@ -189,14 +192,14 @@ include "konekcija.php";
             }
             
             echo "
-            <div class='card' data-id='{$row['id']}' style='display: flex; flex-direction: column;'>
+            <div class='card' data-id='{$row['id']}'>
                 <img src='$slika' alt='{$row['naziv']}'>
                 <h3>{$row['naziv']}</h3>
                 <p class='category'>{$row['kategorija']}</p>
-                <p style='color: #60a5fa; font-size: 0.85rem; padding: 0 15px; margin-top: auto;'><strong>{$row['automobili']}</strong></p>
+                <p class='fits'><strong>{$row['automobili']}</strong></p>
                 <div class='price'>{$row['cena']} €</div>
-                <button class='btn-korpa' onclick='dodajUKorpu({$row['id']}, \"{$row['naziv']}\", {$row['cena']})' style='margin-top: auto;'>
-                    Dodaj u korpu
+                <button class='btn-korpa' onclick='dodajUKorpu({$row['id']}, \"{$row['naziv']}\", {$row['cena']})'>
+                    <svg aria-hidden='true' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h3l3 13h12l2-10H6 M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0 M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0'/></svg> Dodaj u korpu
                 </button>
             </div>
             ";
@@ -209,38 +212,34 @@ include "konekcija.php";
 </div>
 
 <script>
-// Funkcija za dinamičko učitavanje modela
-function loadModels(brend) {
-    let modelSelect = document.getElementById("modelSelect");
+const brandSelect = document.getElementById('brendSelect');
+const modelSelect = document.getElementById('modelSelect');
+const modelHidden = document.getElementById('modelHidden');
+const brandHidden = document.getElementById('brendHidden');
+let requestNumber = 0;
 
-    if(brend == ""){
-        modelSelect.innerHTML = "<option value=''>-- Prvo izaberi brend --</option>";
-        return;
+brandSelect.addEventListener('change', async () => {
+    const current = ++requestNumber;
+    const brand = brandSelect.value;
+    if (brandHidden) brandHidden.value = brand;
+    if (modelHidden) modelHidden.value = '';
+    modelSelect.replaceChildren(new Option(brand ? 'Učitavanje…' : 'Prvo izaberi brend', ''));
+    if (!brand) return;
+    try {
+        const response = await fetch('ucitaj_modele.php?brend=' + encodeURIComponent(brand));
+        if (!response.ok) throw new Error('Modeli nisu dostupni');
+        const options = await response.text();
+        if (current === requestNumber) modelSelect.innerHTML = options;
+    } catch (error) {
+        if (current === requestNumber) modelSelect.replaceChildren(new Option('Izaberite brend ponovo', ''));
     }
-
-    fetch("ucitaj_modele.php?brend=" + encodeURIComponent(brend))
-    .then(res => res.text())
-    .then(data => {
-        modelSelect.innerHTML = data;
-    })
-    .catch(err => console.error("Greška pri učitavanju:", err));
-}
-
-// Dinamičko učitavanje modela kada se promeni brend
-document.getElementById("brendSelect").addEventListener("change", function(){
-    document.getElementById("brendHidden").value = this.value;
-    document.getElementById("modelHidden").value = '';
-    document.getElementById("modelSelect").value = '';
-    loadModels(this.value);
 });
-
-// Ažuriranje model hidden inputa
-document.getElementById("modelSelect").addEventListener("change", function(){
-    document.getElementById("modelHidden").value = this.value;
+modelSelect.addEventListener('change', () => {
+    if (modelHidden) modelHidden.value = modelSelect.value;
 });
 
 function dodajUKorpu(id, naziv, cena) {
-    fetch('handleKorpa.php', {
+    fetch('Handlekorpa.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',

@@ -1,22 +1,24 @@
 # 🚗 Introduction to Databases Project – Car Tuning Parts Web Shop
 
-A database-driven web shop for car tuning parts, built with **PHP** and **MySQL** for the *Introduction to Databases* course. Visitors can browse a product catalog, search and filter products, add items to a shopping cart and contact the shop.
+A database-driven web shop for car tuning parts, built with **PHP** and **MySQL** for the *Introduction to Databases* course. Visitors can browse a product catalog, filter parts by vehicle, category and price, and manage a session-based shopping cart. Checkout and contact confirmations are demos.
 
 The website content is written in **Serbian**.
 
 ---
 
-![Car parts arranged on a blue background, from the shop homepage](slike/hero.jpg)
+![Aftermarket home page with a Nissan Skyline R34 selected](screenshots/home.jpg)
+
+[Product catalog](screenshots/catalog.jpg) · [Mobile view](screenshots/mobile.jpg)
 
 [QA portfolio · test plan, bug reports and Playwright tests](qa/README.md)
 
 ## ✨ Features
 
 - **Product catalog** – products loaded from a MySQL database, with images
-- **Search** – find products by name
-- **Filtering** – narrow down the catalog by category
+- **Search** – choose a brand and model to see compatible parts
+- **Filtering** – narrow down the catalog by category and maximum price
 - **Shopping cart** – add, view and manage items in the cart
-- **Contact page** – form for getting in touch with the shop
+- **Contact page** – form validation and a local confirmation without email delivery
 - **Database model** – included MySQL Workbench model and SQL scripts
 - **Product images** – exhausts, turbo kits, wheels, brakes, suspension, cooling, seats, steering wheels, body kits and more
 
@@ -27,6 +29,7 @@ The website content is written in **Serbian**.
 | PHP | Server-side logic, pages and cart handling |
 | MySQL / MariaDB | Product and shop data |
 | HTML5 + CSS3 | Page structure and styling |
+| JavaScript | Model selection and cart updates using Fetch |
 | MySQL Workbench | Database modeling (`ModelBaze.mwb`) |
 
 ## 📁 Project Structure
@@ -47,7 +50,9 @@ Introduction-to-Databases-Project/
 ├── InsertBaze.sql        # Sample data
 ├── SQLkodSaInsertom.sql  # Structure + sample data in one file
 ├── ModelBaze.mwb         # MySQL Workbench database model
-├── UPUTSTVO ZA PROJEKAT.txt
+├── fonts/                # Local web fonts and licenses
+├── screenshots/          # Desktop and mobile previews
+├── qa/                   # Test plan and regression tests
 └── slike/                # Product images, logo and hero image
 ```
 
@@ -65,7 +70,7 @@ A local server with PHP and MySQL, for example [XAMPP](https://www.apachefriends
    ```
 2. Start **Apache** and **MySQL** from the XAMPP control panel.
 3. Open **phpMyAdmin** at `http://localhost/phpmyadmin`.
-4. Create a new database and import `SQLkodSaInsertom.sql` (or import `SQLkod.sql` first and then `InsertBaze.sql`).
+4. On an isolated local instance, import `SQLkodSaInsertom.sql`. **This script drops and recreates the `aftermarket` database.** Back up any existing data first.
 5. Open `konekcija.php` and set your MySQL host, username, password and database name.
 6. Open the website in your browser:
    ```
@@ -78,7 +83,8 @@ The database structure is described in `ModelBaze.mwb` (open it with MySQL Workb
 
 ## ⚠️ Notes
 
-- Do not commit real database passwords. The default local XAMPP settings are fine for development.
+- This is a local course project. Checkout clears the session cart without charging a customer or saving an order.
+- Keep real database credentials out of version control.
 - Product images are used for demonstration only and belong to their respective owners.
 
 ## 👤 Author
