@@ -35,7 +35,6 @@ svg {flex-shrink:0}
 .korpa-link svg {width:20px}
 .korpa-broj {display:grid; place-items:center; background:var(--orange); color:#151515; min-width:22px; border-radius:20px; font-size:13px; line-height:22px}
 
-/* Izbor vozila */
 .overlay {position:relative; isolation:isolate}
 .overlay::before {content:""; position:absolute; inset:0 0 58px; z-index:-1; background:linear-gradient(90deg,#050506 0%,#050506b8 28%,transparent 53%),url(slike/skyline.webp) center/cover no-repeat}
 .hero-content {min-height:clamp(545px,43.7vw,880px); display:flex; justify-content:center; flex-direction:column; padding-bottom:75px; position:relative}
@@ -64,7 +63,6 @@ option {background:var(--panel); color:white}
 .info-card h3 {font-size:19px; letter-spacing:-.025em}
 .info-card p {font-size:14px; color:var(--muted); line-height:1.65; max-width:29ch}
 
-/* Katalog */
 h2 {font:italic 700 clamp(36px,3.3vw,58px)/1.08 var(--display); text-transform:uppercase; letter-spacing:-.015em; margin-bottom:28px}
 h2::before {content:""; display:inline-block; height:.74em; width:.13em; background:var(--orange); transform:skew(-18deg); margin:0 .35em 0 .12em}
 .filter-section,.kontakt-container,.korpa-container,.title {margin-block:46px}
@@ -92,7 +90,6 @@ h2::before {content:""; display:inline-block; height:.74em; width:.13em; backgro
 .empty-korpa a {margin:24px auto 0; width:fit-content}
 .back {display:block; padding-block:30px; color:var(--orange)}
 
-/* Korpa i kontakt */
 .korpa-table {border-collapse:collapse; width:100%; text-align:left}
 .korpa-table th {color:var(--muted); font-size:14px}
 .korpa-table td,.korpa-table th {padding:18px 12px; border-bottom:1px solid var(--rim)}

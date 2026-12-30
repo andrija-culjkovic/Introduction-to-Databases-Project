@@ -12,7 +12,6 @@ include "konekcija.php";
 </head>
 <body>
 
-<!-- NAVIGACIJA -->
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
@@ -40,7 +39,6 @@ include "konekcija.php";
     </div>
 </nav>
 
-<!-- KORPA SADRŽAJ -->
 <div class="korpa-container">
     <h2>Vaša korpa</h2>
     

@@ -12,7 +12,6 @@ include "konekcija.php";
 </head>
 <body>
 
-<!-- NAVIGACIJA -->
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
@@ -40,11 +39,9 @@ include "konekcija.php";
     </div>
 </nav>
 
-<!-- FILTER SEKCIJA -->
 <div class="filter-section">
     <h2>Izaberi automobil</h2>
     <form method="GET" class="filter-form">
-        <!-- HIDDEN INPUTI - DA SE NE IZGUBE PRI SUBMITANJU -->
         <input type="hidden" name="brend" id="brendHidden" value="<?php echo isset($_GET['brend']) ? $_GET['brend'] : ''; ?>">
         <input type="hidden" name="model" id="modelHidden" value="<?php echo isset($_GET['model']) ? $_GET['model'] : ''; ?>">
         
@@ -58,7 +55,6 @@ include "konekcija.php";
                 
                 if($result_brend && $result_brend->num_rows > 0){
                     while($row = $result_brend->fetch_assoc()){
-                        // Ako je brend string, pronađi njegov ID
                         $selected = '';
                         if(isset($_GET['brend']) && $_GET['brend'] == $row['naziv']){
                             $selected = 'selected';
@@ -77,7 +73,6 @@ include "konekcija.php";
                 <?php
                 if(isset($_GET['brend']) && $_GET['brend'] != ''){
                     $brend_filter = $_GET['brend'];
-                    // Pronađi brend_id
                     $brend_id_query = "SELECT id FROM brend WHERE naziv = '$brend_filter'";
                     $brend_id_result = $conn->query($brend_id_query);
                     
@@ -129,7 +124,6 @@ include "konekcija.php";
     </form>
 </div>
 
-<!-- PROIZVODI -->
 <div class="products-section">
     <h2>Dostupni delovi</h2>
     
@@ -141,7 +135,6 @@ include "konekcija.php";
     $kategorija_id = isset($_GET['kategorija']) && $_GET['kategorija'] != '' ? intval($_GET['kategorija']) : null;
     $cena = isset($_GET['cena']) && $_GET['cena'] != '' ? intval($_GET['cena']) : null;
 
-    // SQL sa GROUP_CONCAT - GRUPIŠE PROIZVODE, PRIKAZUJE SVE AUTOMOBILE
     $sql = "SELECT 
                 p.id, 
                 p.naziv, 
@@ -179,9 +172,7 @@ include "konekcija.php";
         while($row = $rez->fetch_assoc()){
             $ime = str_replace(" ", "_", $row['naziv']);
             
-            // SPECIJALNA LOGIKA ZA FAROVI ANGEL EYES - KORISTI TAČAN NAZIV IZ BAZE
             if(strpos($row['naziv'], 'Farovi Angel Eyes') !== false){
-                // Naziv je vec sa modelom, zameni razmake sa underscore
                 $ime = str_replace(" ", "_", $row['naziv']);
             }
             

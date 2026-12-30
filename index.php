@@ -12,7 +12,6 @@ include "konekcija.php";
 </head>
 <body class="home">
 
-<!-- NAVIGACIJA -->
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
@@ -40,7 +39,6 @@ include "konekcija.php";
     </div>
 </nav>
 
-<!-- HERO SEKCIJA -->
 <div class="overlay">
     <div class="hero-content">
         <h1 class="hero-title">AFTERMARKET <span>AUTO DELOVI</span></h1>
@@ -74,7 +72,6 @@ include "konekcija.php";
     </div>
 </div>
 
-<!-- INFO SEKCIJA -->
 <section class="info-section">
     <div class="info-container">
         <div class="info-card">

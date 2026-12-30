@@ -11,7 +11,6 @@ session_start();
 </head>
 <body>
 
-<!-- NAVIGACIJA -->
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
@@ -39,11 +38,9 @@ session_start();
     </div>
 </nav>
 
-<!-- KONTAKT SEKCIJA -->
 <div class="kontakt-container">
     <div class="kontakt-grid">
         
-        <!-- KONTAKT FORMA -->
         <div class="kontakt-forma">
             <h2>Pošalji nam poruku</h2>
             
@@ -92,7 +89,6 @@ session_start();
             ?>
         </div>
         
-        <!-- KONTAKT INFORMACIJE -->
         <div class="kontakt-info">
             <h2>Kontakt informacije</h2>
             

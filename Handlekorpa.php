@@ -1,14 +1,12 @@
 <?php
 session_start();
 
-// Inicijalizujem korpu ako ne postoji
 if(!isset($_SESSION['korpa'])){
     $_SESSION['korpa'] = array();
 }
 
 $akcija = isset($_POST['akcija']) ? $_POST['akcija'] : '';
 
-// JSON odgovori
 header('Content-Type: application/json');
 
 if($akcija == 'dodaj'){
@@ -49,7 +47,6 @@ elseif($akcija == 'kolicina'){
     if(isset($_SESSION['korpa'][$id])){
         $_SESSION['korpa'][$id]['kolicina'] += $kolicina;
         
-        // Ako je količina manja od 1, obriši proizvod
         if($_SESSION['korpa'][$id]['kolicina'] < 1){
             unset($_SESSION['korpa'][$id]);
         }
